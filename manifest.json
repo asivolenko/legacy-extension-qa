@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Krisp Ext Automation",
+  "version": "0.4.2",
+  "description": "Automated tests for Krisp for Chrome: plays test audio into Krisp on its demo pages and checks quality, latency and CPU.",
+  "action": {
+    "default_title": "Open Krisp Ext Automation"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "tabs",
+    "debugger",
+    "storage",
+    "unlimitedStorage",
+    "processes",
+    "system.cpu",
+    "downloads",
+    "management"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "inject.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

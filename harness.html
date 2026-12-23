@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krisp Ext Automation</title>
+<link rel="stylesheet" href="harness.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Krisp Ext Automation</h1>
+    <p class="sub">Plays test audio into Krisp on its demo pages and checks what comes out.</p>
+  </div>
+  <ul class="chips" id="chips" aria-label="Environment"></ul>
+</header>
+
+<section class="runbar" aria-label="Run controls">
+  <div class="runbtns">
+    <button id="runSelected" class="primary" type="button">Run selected</button>
+    <button id="runAll" type="button">Run all</button>
+    <button id="stopRun" type="button" disabled>Stop</button>
+  </div>
+  <label class="check"><input type="checkbox" id="muteMic" checked> Mute my real microphone during tests</label>
+  <label class="check"><input type="checkbox" id="autoToggle" checked> Set Krisp's mode automatically</label>
+  <label class="check"><input type="checkbox" id="autoAccent" checked> Pick the accent model automatically</label>
+  <label class="check"><input type="checkbox" id="saveAudio" checked> Save recordings to Downloads/krisp-ext-automation</label>
+  <div class="live" id="live" aria-live="polite">
+    <span id="liveText">Ready.</span>
+    <span class="cpu" id="liveCpu" hidden></span>
+  </div>
+</section>
+
+<div class="banner" id="banner" role="alert" hidden>
+  <p id="bannerText"></p>
+  <div class="bannerbtns">
+    <button id="bannerSettings" type="button" hidden>Open Krisp account</button>
+    <button id="bannerRetry" class="primary" type="button">Retry</button>
+    <button id="bannerSkip" type="button">Skip this test</button>
+  </div>
+</div>
+
+<section class="panel" aria-labelledby="samplesTitle">
+  <h2 id="samplesTitle">Recordings</h2>
+  <p class="hint">Tests play these recordings whole. Use clean speech recorded in a quiet room; the harness adds the noise itself. Each accent test uses its own recording.</p>
+  <div class="tablewrap">
+    <table class="tests samples">
+      <thead><tr><th scope="col">Used for</th><th scope="col">Recording</th><th scope="col"><span class="sr">Actions</span></th><th scope="col"><span class="sr">Listen</span></th></tr></thead>
+      <tbody id="sampleRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="testsTitle">
+  <div class="panelhead">
+    <h2 id="testsTitle">Tests</h2>
+    <div class="summary" id="summary"></div>
+  </div>
+  <div class="tablewrap">
+    <table class="tests">
+      <thead>
+        <tr>
+          <th scope="col"><input type="checkbox" id="selectAll" aria-label="Select all tests" checked></th>
+          <th scope="col">Test</th>
+          <th scope="col">Krisp</th>
+          <th scope="col">Result</th>
+          <th scope="col">Key numbers</th>
+          <th scope="col"><span class="sr">Details</span></th>
+        </tr>
+      </thead>
+      <tbody id="testRows"></tbody>
+    </table>
+  </div>
+  <div class="row exportrow">
+    <button id="exportJson" type="button">Save results (JSON)</button>
+    <button id="exportCsv" type="button">Save results (CSV)</button>
+    <button id="clearResults" type="button">Clear results</button>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="manualTitle">
+  <h2 id="manualTitle">Play test audio into any tab</h2>
+  <p class="hint">For manual checks in Meet, Zoom and other call apps. Open or reload the call tab after installing this extension. Press Play before joining the call, or turn the call's mic off and on after pressing Play.</p>
+  <div class="row">
+    <label>Tab <select id="manualTab"></select></label>
+    <button id="refreshTabs" type="button">Refresh list</button>
+    <label>Recording <select id="manualSample"></select></label>
+    <label>Audio
+      <select id="manualSignal">
+        <option value="speech">Speech only</option>
+        <option value="speech-pink">Speech with steady noise</option>
+        <option value="speech-keyboard">Speech with keyboard clicks</option>
+        <option value="speech-babble">Speech with background voices</option>
+        <option value="pink">Steady noise only</option>
+        <option value="hum">Electrical hum only</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="manualLoop" checked> Loop</label>
+    <label class="check"><input type="checkbox" id="manualMute" checked> Mute my real microphone</label>
+    <button id="manualPlay" class="primary" type="button">Play</button>
+    <button id="manualStop" type="button">Stop</button>
+  </div>
+  <p class="manualstatus" id="manualStatus"></p>
+</section>
+
+<script src="testcases.js"></script>
+<script src="dsp.js"></script>
+<script src="harness.js"></script>
+</body>
+</html>
